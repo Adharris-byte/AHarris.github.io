@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Chemicals, Fast Water — A PFOA Briefing for Fayetteville</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#122625;
+    --ink-soft:#3a4f4d;
+    --limestone:#EFE6D3;
+    --limestone-dark:#DCCEAA;
+    --paper:#FBF8F1;
+    --aquifer:#1F5C63;
+    --aquifer-deep:#143F44;
+    --spring:#5FA8AE;
+    --rust:#A8431D;
+    --rust-soft:#C97C57;
+    --moss:#42713F;
+    --moss-soft:#6E9A6A;
+    --line: rgba(18,38,37,0.12);
+    --shadow: 0 18px 40px rgba(18,38,37,0.10);
+    --container: 1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--limestone);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.08;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0 0 1rem 0;}
+  ul{margin:0;padding:0;list-style:none;}
+  a{color:inherit;}
+  .container{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--aquifer);
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    margin-bottom:.9rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;
+    background:var(--aquifer);
+    display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,248,241,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--container);margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .nav-brand{
+    font-family:'Fraunces', serif;font-weight:600;font-size:1.05rem;
+    white-space:nowrap;
+  }
+  .nav-brand span{color:var(--rust);}
+  .nav-links{
+    display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{
+    font-size:.82rem;font-weight:600;text-decoration:none;
+    color:var(--ink-soft);white-space:nowrap;
+    padding:6px 0;border-bottom:2px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .nav-links a:hover{color:var(--aquifer);border-color:var(--spring);}
+
+  section{scroll-margin-top:64px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:64px 0 20px;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--limestone) 100%);
+  }
+  .hero-top{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  .hero h1{
+    font-size:clamp(2.5rem, 6vw, 4.3rem);
+    max-width:14ch;
+    letter-spacing:-0.01em;
+  }
+  .hero-sub{
+    margin-top:22px;max-width:46ch;
+    font-size:1.12rem;color:var(--ink-soft);
+  }
+  .hero-meta{
+    margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;font-size:.78rem;color:var(--aquifer-deep);
+  }
+  .hero-meta div{display:flex;align-items:baseline;gap:8px;}
+  .hero-meta b{font-weight:600;color:var(--ink);}
+
+  .diagram-wrap{
+    margin-top:46px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .diagram-cap{
+    padding:22px 28px 26px;
+    border-top:1px solid var(--line);
+    font-size:.96rem;color:var(--ink-soft);
+    max-width:72ch;
+  }
+  .diagram-cap b{color:var(--ink);}
+
+  .flow-path{
+    fill:none;stroke:var(--rust-soft);stroke-width:3;
+    stroke-dasharray:6 7;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .flow-path{animation: dash 3.2s linear infinite;}
+  }
+  @keyframes dash{ to{ stroke-dashoffset:-130; } }
+
+  .label-sm{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;fill:var(--ink-soft);
+  }
+  .label-tag{
+    font-family:'IBM Plex Mono', monospace;font-size:10.5px;fill:var(--paper);
+  }
+
+  /* ---------- GENERIC SECTION ---------- */
+  .sect{padding:96px 0;}
+  .sect-head{max-width:60ch;margin-bottom:48px;}
+  .sect-head h2{font-size:clamp(1.9rem, 3.4vw, 2.6rem);}
+  .sect-head .lede{margin-top:16px;font-size:1.05rem;color:var(--ink-soft);}
+  .sect.alt{background:var(--paper);}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* prose blocks */
+  .prose{max-width:68ch;}
+  .prose h3{font-size:1.18rem;margin:34px 0 10px;}
+  .prose h3:first-child{margin-top:0;}
+  .prose p{color:var(--ink-soft);}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;font-size:.76rem;
+    padding:7px 13px;border-radius:100px;
+    background:var(--limestone-dark);color:var(--aquifer-deep);
+    border:1px solid var(--line);
+  }
+
+  .health-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:10px;margin:14px 0 28px;
+  }
+  .health-item{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    font-size:.92rem;
+  }
+  .health-item .dot{width:7px;height:7px;border-radius:50%;background:var(--rust);flex-shrink:0;}
+
+  .data-card{
+    margin-top:36px;background:var(--ink);color:var(--paper);
+    border-radius:18px;padding:34px 36px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:28px;
+  }
+  .data-card h4{
+    font-family:'IBM Plex Mono', monospace;font-size:.74rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--spring);margin:0 0 10px;grid-column:1/-1;
+  }
+  .data-stat .num{font-family:'Fraunces',serif;font-weight:600;font-size:2.1rem;color:#fff;display:block;}
+  .data-stat .lbl{font-size:.85rem;color:rgba(251,248,241,0.7);margin-top:4px;}
+  .data-note{
+    grid-column:1/-1;font-size:.85rem;color:rgba(251,248,241,0.72);
+    border-top:1px solid rgba(251,248,241,0.18);padding-top:18px;margin-top:6px;
+  }
+
+  /* ---------- IAP CARDS ---------- */
+  .iap-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+  }
+  .iap-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:30px;display:flex;flex-direction:column;gap:16px;
+  }
+  .iap-icon{width:46px;height:46px;}
+  .iap-card h3{font-size:1.22rem;}
+  .iap-role{
+    font-family:'IBM Plex Mono', monospace;font-size:.72rem;color:var(--aquifer);
+    text-transform:uppercase;letter-spacing:.06em;
+  }
+  .iap-card p{color:var(--ink-soft);font-size:.96rem;margin-bottom:0;}
+  .iap-respond{
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--ink-soft);
+  }
+  .iap-respond b{display:block;color:var(--ink);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono', monospace;margin-bottom:6px;}
+
+  /* ---------- PERSPECTIVES MINI-CARDS ---------- */
+  .persp-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;margin:30px 0 48px;
+  }
+  .persp-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;
+  }
+  .persp-card h4{
+    font-family:'Fraunces',serif;font-size:1.02rem;font-weight:600;margin-bottom:14px;
+  }
+  .persp-list{margin-bottom:14px;}
+  .persp-list:last-child{margin-bottom:0;}
+  .persp-tag{
+    font-family:'IBM Plex Mono', monospace;font-size:.68rem;text-transform:uppercase;
+    letter-spacing:.06em;margin-bottom:7px;display:block;
+  }
+  .persp-tag.drive{color:var(--moss);}
+  .persp-tag.restrain{color:var(--rust);}
+  .persp-list li{
+    font-size:.85rem;color:var(--ink-soft);padding-left:14px;position:relative;margin-bottom:5px;
+  }
+  .persp-list li::before{
+    content:"";position:absolute;left:0;top:.5em;width:6px;height:1.5px;background:var(--ink-soft);opacity:.5;
+  }
+
+  /* ---------- FORCE FIELD CHART ---------- */
+  .ff-block{
+    margin:8px 0 40px;background:var(--paper);border:1px solid var(--line);
+    border-radius:18px;padding:34px 30px;
+  }
+  .ff-title{
+    display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;
+    margin-bottom:6px;
+  }
+  .ff-title h4{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;}
+  .ff-title .ff-net{
+    font-family:'IBM Plex Mono', monospace;font-size:.82rem;color:var(--aquifer);
+  }
+  .ff-cols{
+    display:flex;justify-content:space-between;font-family:'IBM Plex Mono', monospace;
+    font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-soft);margin:22px 0 6px;
+  }
+  .ff-cols .restrain-lbl{color:var(--rust);}
+  .ff-cols .drive-lbl{color:var(--moss);}
+
+  .ff-row{
+    display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;
+    gap:14px;padding:13px 0;border-bottom:1px solid var(--line);
+  }
+  .ff-row:last-child{border-bottom:none;}
+  .ff-divider{width:1px;height:100%;background:var(--line);margin:0 auto;align-self:stretch;}
+  .ff-side{display:flex;flex-direction:column;gap:7px;}
+  .ff-side.restrain{align-items:flex-end;text-align:right;}
+  .ff-side.drive{align-items:flex-start;text-align:left;}
+  .ff-text{font-size:.86rem;color:var(--ink);}
+  .ff-meta{display:flex;align-items:center;gap:8px;}
+  .ff-side.restrain .ff-meta{flex-direction:row-reverse;}
+  .ff-track{width:120px;height:7px;border-radius:4px;background:rgba(18,38,37,0.07);position:relative;overflow:hidden;flex-shrink:0;}
+  .ff-fill{position:absolute;top:0;height:100%;border-radius:4px;}
+  .ff-side.restrain .ff-fill{right:0;background:var(--rust);}
+  .ff-side.drive .ff-fill{left:0;background:var(--moss);}
+  .ff-score{font-family:'IBM Plex Mono', monospace;font-size:.78rem;font-weight:600;width:26px;flex-shrink:0;}
+  .ff-side.restrain .ff-score{color:var(--rust);text-align:left;}
+  .ff-side.drive .ff-score{color:var(--moss);text-align:right;}
+
+  .ff-totals{
+    display:flex;justify-content:center;gap:36px;margin-top:26px;padding-top:22px;
+    border-top:1px solid var(--line);flex-wrap:wrap;
+  }
+  .ff-total{text-align:center;}
+  .ff-total .t-num{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;}
+  .ff-total .t-lbl{font-family:'IBM Plex Mono', monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-top:2px;}
+  .ff-total.restrain .t-num{color:var(--rust);}
+  .ff-total.drive .t-num{color:var(--moss);}
+  .ff-total.net .t-num{color:var(--aquifer);}
+
+  @media (max-width:680px){
+    .ff-row{grid-template-columns:1fr;gap:6px;padding:16px 0;}
+    .ff-divider{display:none;}
+    .ff-side.restrain, .ff-side.drive{align-items:flex-start;text-align:left;}
+    .ff-side.restrain .ff-meta{flex-direction:row;}
+    .ff-track{width:100%;}
+    .ff-side.drive::before{content:"DRIVING";font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--moss);letter-spacing:.06em;}
+    .ff-side.restrain::before{content:"RESTRAINING";font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--rust);letter-spacing:.06em;}
+    .ff-cols{display:none;}
+  }
+
+  /* ---------- RECOMMENDATION CALLOUT ---------- */
+  .reco{
+    background:var(--aquifer-deep);color:var(--paper);
+    border-radius:18px;padding:34px 36px;margin-top:8px;
+  }
+  .reco .eyebrow{color:var(--spring);}
+  .reco .eyebrow::before{background:var(--spring);}
+  .reco p{color:rgba(251,248,241,0.86);margin-bottom:0;font-size:.98rem;}
+  .reco p + p{margin-top:14px;}
+
+  /* ---------- BOTTOM LINE ---------- */
+  .net-strip{
+    display:flex;gap:24px;flex-wrap:wrap;margin:30px 0 36px;
+  }
+  .net-card{
+    flex:1;min-width:220px;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;padding:24px;
+  }
+  .net-card .net-lbl{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);}
+  .net-card .net-val{font-family:'Fraunces',serif;font-weight:600;font-size:2.4rem;color:var(--aquifer);margin-top:6px;}
+  .net-card .net-sub{font-size:.85rem;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);color:rgba(251,248,241,0.85);padding:60px 0 40px;
+  }
+  footer h3{color:var(--paper);font-size:1.3rem;margin-bottom:18px;}
+  .sources-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:10px 28px;font-size:.85rem;color:rgba(251,248,241,0.65);
+    margin-bottom:30px;
+  }
+  .sources-grid div{padding:8px 0;border-bottom:1px solid rgba(251,248,241,0.1);}
+  footer .fine{font-size:.8rem;color:rgba(251,248,241,0.45);max-width:62ch;line-height:1.6;}
+
+  @media (max-width:600px){
+    .sect{padding:64px 0;}
+    .hero{padding:48px 0 16px;}
+    .data-card, .ff-block, .reco{padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">PFOA<span>·</span>Briefing</div>
+    <div class="nav-links">
+      <a href="#science">Science</a>
+      <a href="#stakeholders">Stakeholders</a>
+      <a href="#standard">The Standard</a>
+      <a href="#strategy">The Strategy</a>
+      <a href="#bottomline">Bottom Line</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div class="eyebrow">A briefing for Fayetteville, Arkansas · EPA Region 6</div>
+    <h1>Forever chemicals,<br>fast water.</h1>
+    <p class="hero-sub">PFOA moves quickly through Ozark limestone — and just as quickly through policy. Here's what residents, manufacturers, and water utilities need to know about EPA's new drinking water standard, and what's being asked of each of them.</p>
+    <div class="hero-meta">
+      <div><b>Prepared for</b> Residents · Manufacturers · Water Utilities</div>
+      <div><b>Chemical</b> PFOA (Perfluorooctanoic Acid)</div>
+      <div><b>Regulator</b> U.S. EPA, Region 6</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="diagram-wrap reveal">
+      <svg viewBox="0 0 1180 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-section diagram of PFOA traveling from the surface through cracked Ozark limestone into the aquifer, then resurfacing through a spring, a well, and a river.">
+        <!-- sky -->
+        <rect x="0" y="0" width="1180" height="150" fill="#FBF8F1"/>
+        <!-- soil -->
+        <rect x="0" y="150" width="1180" height="70" fill="#DCCEAA"/>
+        <!-- fractured limestone -->
+        <rect x="0" y="220" width="1180" height="190" fill="#C9B98C"/>
+        <!-- aquifer -->
+        <rect x="0" y="410" width="1180" height="150" fill="#1F5C63"/>
+
+        <!-- fracture lines in limestone -->
+        <g stroke="#A8916A" stroke-width="2" fill="none" opacity="0.6">
+          <path d="M120 220 L100 260 L140 300 L110 340 L130 410"/>
+          <path d="M340 220 L360 250 L330 290 L355 330 L345 410"/>
+          <path d="M780 220 L800 255 L765 295 L795 340 L785 410"/>
+          <path d="M980 220 L960 255 L995 300 L970 340 L985 410"/>
+        </g>
+
+        <!-- sinkhole funnel -->
+        <path d="M460 150 L560 150 L535 230 L485 230 Z" fill="#C9B98C" stroke="#A8916A" stroke-width="2"/>
+        <path d="M485 230 C500 280, 470 330, 500 410" fill="none" stroke="var(--rust-soft)" stroke-width="3" stroke-dasharray="6 7" class="flow-path"/>
+
+        <!-- rain cloud + drops -->
+        <g>
+          <ellipse cx="510" cy="45" rx="46" ry="22" fill="#E4DAC2"/>
+          <ellipse cx="475" cy="55" rx="30" ry="18" fill="#E4DAC2"/>
+          <ellipse cx="545" cy="55" rx="30" ry="18" fill="#E4DAC2"/>
+          <g stroke="var(--spring)" stroke-width="2.5" stroke-linecap="round">
+            <line x1="490" y1="88" x2="482" y2="108"/>
+            <line x1="512" y1="88" x2="504" y2="108"/>
+            <line x1="534" y1="88" x2="526" y2="108"/>
+          </g>
+        </g>
+
+        <!-- farm icon -->
+        <g transform="translate(90,108)">
+          <rect x="0" y="18" width="38" height="24" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+          <path d="M-2 18 L19 2 L40 18 Z" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+          <text x="19" y="58" text-anchor="middle" class="label-sm">FARM</text>
+        </g>
+
+        <!-- landfill icon -->
+        <g transform="translate(230,118)">
+          <path d="M0 32 L14 4 L40 4 L54 32 Z" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+          <text x="27" y="50" text-anchor="middle" class="label-sm">LANDFILL</text>
+        </g>
+
+        <!-- old industrial site icon -->
+        <g transform="translate(800,104)">
+          <rect x="0" y="20" width="44" height="24" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+          <rect x="6" y="2" width="9" height="20" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+          <rect x="24" y="-8" width="9" height="30" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+          <text x="22" y="58" text-anchor="middle" class="label-sm">INDUSTRIAL SITE</text>
+        </g>
+
+        <!-- sinkhole label -->
+        <text x="510" y="143" text-anchor="middle" class="label-sm" fill="var(--ink-soft)">SINKHOLE</text>
+
+        <!-- fractured limestone label -->
+        <text x="60" y="312" class="label-sm" fill="#5b4f33">FRACTURED LIMESTONE</text>
+
+        <!-- aquifer label -->
+        <text x="60" y="436" class="label-sm" fill="#bfe3e6">AQUIFER</text>
+
+        <!-- lateral fast-flow path through aquifer to spring -->
+        <path d="M500 410 C540 440, 600 440, 650 470 C700 495, 760 480, 800 450" fill="none" stroke="var(--rust-soft)" stroke-width="3" stroke-dasharray="6 7" class="flow-path"/>
+
+        <!-- hillside + spring -->
+        <path d="M800 410 C840 380, 880 360, 920 360 L1180 360 L1180 410 Z" fill="#C9B98C"/>
+        <path d="M800 450 C790 420, 800 400, 815 385" fill="none" stroke="var(--spring)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="816" cy="383" r="5" fill="var(--spring)"/>
+        <text x="826" y="382" class="label-sm">SPRING</text>
+
+        <!-- well shaft to surface -->
+        <rect x="635" y="150" width="14" height="260" fill="#fff" opacity="0.0"/>
+        <line x1="642" y1="150" x2="642" y2="395" stroke="#7a6a45" stroke-width="3" stroke-dasharray="2 5"/>
+        <rect x="622" y="128" width="40" height="24" rx="3" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+        <line x1="642" y1="152" x2="642" y2="128" stroke="var(--ink-soft)" stroke-width="2"/>
+        <text x="642" y="115" text-anchor="middle" class="label-sm">WELL</text>
+
+        <!-- river bottom right -->
+        <path d="M920 560 C1000 520, 1080 540, 1180 510 L1180 560 Z" fill="#2a7480"/>
+        <path d="M780 450 C850 500, 900 510, 950 530" fill="none" stroke="var(--rust-soft)" stroke-width="3" stroke-dasharray="6 7" class="flow-path"/>
+        <text x="1010" y="552" text-anchor="middle" class="label-tag" fill="var(--paper)">RIVER</text>
+
+        <!-- callout: miles in days -->
+        <g transform="translate(640,250)">
+          <rect x="0" y="0" width="150" height="46" rx="10" fill="var(--ink)" opacity="0.92"/>
+          <text x="75" y="19" text-anchor="middle" class="label-tag" fill="#fff" font-weight="600">MILES IN DAYS</text>
+          <text x="75" y="35" text-anchor="middle" class="label-tag" fill="rgba(255,255,255,0.7)">not decades</text>
+        </g>
+
+        <!-- ground line -->
+        <line x1="0" y1="150" x2="1180" y2="150" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <div class="diagram-cap">
+        <b>Rain falling on farmland, landfills, and old industrial sites doesn't filter slowly through Ozark soil.</b> It drops through cracked, sinkhole-riddled limestone straight into the aquifer below — sometimes traveling miles in days, not decades — before resurfacing through springs, private wells, and the rivers many of us rely on for drinking water and fishing.
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= SCIENCE ================= -->
+<section class="sect" id="science">
+  <div class="container">
+    <div class="sect-head reveal">
+      <div class="eyebrow">§01 — The Science</div>
+      <h2>What PFOA is, and why it doesn't go away</h2>
+      <p class="lede">Before any policy makes sense, it helps to understand the chemical itself — what it's made of, where it comes from, and how it moves once it's released.</p>
+    </div>
+
+    <div class="prose reveal">
+      <p>PFOA — perfluorooctanoic acid — is one of the best-known compounds in the PFAS family, the so-called "forever chemicals." For decades it showed up in nonstick cookware, firefighting foam, stain-resistant fabric, and industrial manufacturing. What makes it useful is also what makes it dangerous: a chain of carbon atoms bonded entirely to fluorine, one of the strongest bonds in chemistry. PFOA shrugs off heat, water, and the sunlight and microbes that break down most pollutants.</p>
+
+      <h3>Where it comes from</h3>
+      <div class="chip-row">
+        <span class="chip">Firefighting foam</span>
+        <span class="chip">Industrial manufacturing</span>
+        <span class="chip">Wastewater treatment plants</span>
+        <span class="chip">Landfills</span>
+        <span class="chip">Nonstick &amp; stain-resistant goods</span>
+      </div>
+
+      <h3>What it does to the body</h3>
+      <p>PFOA enters people through contaminated drinking water, food, household dust, and consumer products. Because it breaks down so slowly, it accumulates in blood and organs over a lifetime — and scientists are concerned that even low-level, long-term exposure can contribute to:</p>
+      <div class="health-grid">
+        <div class="health-item"><span class="dot"></span>Liver damage</div>
+        <div class="health-item"><span class="dot"></span>Thyroid disease</div>
+        <div class="health-item"><span class="dot"></span>Immune system suppression</div>
+        <div class="health-item"><span class="dot"></span>Elevated cholesterol</div>
+        <div class="health-item"><span class="dot"></span>Developmental effects in infants</div>
+        <div class="health-item"><span class="dot"></span>Kidney &amp; testicular cancer</div>
+      </div>
+
+      <h3>Fate: where it ends up</h3>
+      <p>Once PFOA reaches soil or water — from a discharge pipe, a foam spill, or landfill runoff — it can persist for decades. It migrates from that point source into groundwater, rivers, and lakes, eventually reaching drinking water supplies, and it accumulates in fish, wildlife, and plants as it moves up the food chain.</p>
+
+      <h3>Transport: how it gets there</h3>
+      <p>Water is PFOA's highway. It dissolves easily and travels through groundwater and surface water systems, while rain carries it deeper into the soil layers that feed our aquifers. Some PFAS compounds even travel through the atmosphere before falling back to earth in rain or dust — letting contamination spread far from its original source.</p>
+      <p>In the Ozarks specifically, that highway runs unusually fast. The region sits on limestone riddled with cracks and sinkholes, so instead of filtering slowly downward, water — and anything dissolved in it — drops almost straight into the aquifer and can travel miles in days rather than years. From there it resurfaces through natural springs, into private wells, and downstream into the rivers many of us depend on. Knowing how it moves is the first step toward protecting the places it hasn't reached yet.</p>
+
+      <h3>Why EPA picked PFOA first</h3>
+      <p>PFOA's combination of extreme persistence, documented toxicity, and widespread contamination across water systems and wildlife made it a priority target. In 2024, EPA finalized the first-ever national drinking water standard for PFOA and several related PFAS chemicals.</p>
+    </div>
+
+    <div class="data-card reveal">
+      <h4>Regional Monitoring Data — EPA Region 6 (AR · LA · NM · OK · TX)</h4>
+      <div class="data-stat">
+        <span class="num">1</span>
+        <span class="lbl">confirmed contamination breach found region-wide, located in Texas</span>
+      </div>
+      <div class="data-stat">
+        <span class="num">71 / 141</span>
+        <span class="lbl">Arkansas large- and small-system testing locations checked for PFOA</span>
+      </div>
+      <div class="data-stat">
+        <span class="num">0</span>
+        <span class="lbl">Arkansas systems averaging above the EPA limit of 0.0040 µg/L (4 ppt)</span>
+      </div>
+      <div class="data-note">A result below the Minimum Reporting Level doesn't necessarily mean zero — it can mean PFOA wasn't detected, or was present in amounts too small for current instruments to measure reliably. Trace amounts may still exist, which is why continued monitoring matters even where levels look clean today.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STAKEHOLDERS ================= -->
+<section class="sect alt" id="stakeholders">
+  <div class="container">
+    <div class="sect-head reveal">
+      <div class="eyebrow">§02 — The Stakeholders</div>
+      <h2>Three groups, three different stakes</h2>
+      <p class="lede">EPA's drinking water standard doesn't land the same way for everyone. These are the three Interested and Affected Parties (IAPs) this briefing focuses on in Fayetteville.</p>
+    </div>
+
+    <div class="iap-grid reveal">
+      <div class="iap-card">
+        <svg class="iap-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M6 24 L24 9 L42 24" stroke="var(--aquifer)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="11" y="24" width="26" height="17" stroke="var(--aquifer)" stroke-width="2.5"/>
+          <rect x="20" y="30" width="8" height="11" stroke="var(--aquifer)" stroke-width="2"/>
+          <path d="M37 11 C37 14.5 33.5 16 33.5 16 C33.5 16 30 14.5 30 11 C30 9 31.6 7.5 33.5 7.5 C35.4 7.5 37 9 37 11 Z" fill="var(--rust)"/>
+        </svg>
+        <div>
+          <div class="iap-role">Neighbor / Consumer</div>
+          <h3>Residents &amp; Water Users</h3>
+        </div>
+        <p>Everyday users of Fayetteville's public water supply are exactly who the standard is meant to protect — and the first to notice whether it's working. PFAS earned its "forever chemical" reputation because it lingers, and that worries people. The USGS national tap water map shows PFAS detections across the country, including parts of Arkansas, even at relatively low levels.</p>
+        <div class="iap-respond"><b>Likely response</b>Request more local testing, install point-of-use filters, support stronger environmental laws.</div>
+      </div>
+
+      <div class="iap-card">
+        <svg class="iap-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="22" width="36" height="20" stroke="var(--rust)" stroke-width="2.5"/>
+          <rect x="12" y="10" width="7" height="14" stroke="var(--rust)" stroke-width="2.5"/>
+          <rect x="26" y="3" width="7" height="21" stroke="var(--rust)" stroke-width="2.5"/>
+          <circle cx="15.5" cy="6" r="1.6" fill="var(--ink-soft)"/>
+          <circle cx="29.5" cy="0" r="1.6" fill="var(--ink-soft)" opacity="0.0"/>
+        </svg>
+        <div>
+          <div class="iap-role">Manufacturing</div>
+          <h3>Manufacturers (e.g. DuPont &amp; PFAS-linked chemical companies)</h3>
+        </div>
+        <p>Industrial waste and disposal practices are among the largest historical sources of PFAS pollution. The Environmental Working Group's contamination map flags suspected industrial discharge sites nationwide that may be contributing to the problem.</p>
+        <div class="iap-respond"><b>Likely response</b>Improve waste disposal methods, help fund cleanup projects, develop PFAS-free alternatives.</div>
+      </div>
+
+      <div class="iap-card">
+        <svg class="iap-icon" viewBox="0 0 48 48" fill="none">
+          <ellipse cx="24" cy="14" rx="13" ry="6" stroke="var(--aquifer)" stroke-width="2.5"/>
+          <path d="M11 14 L14 33 C14 36 33 36 34 33 L37 14" stroke="var(--aquifer)" stroke-width="2.5"/>
+          <line x1="24" y1="33" x2="24" y2="42" stroke="var(--ink-soft)" stroke-width="2.5"/>
+          <line x1="15" y1="42" x2="33" y2="42" stroke="var(--ink-soft)" stroke-width="2.5"/>
+          <line x1="14" y1="36" x2="9" y2="42" stroke="var(--ink-soft)" stroke-width="2"/>
+          <line x1="34" y1="36" x2="39" y2="42" stroke="var(--ink-soft)" stroke-width="2"/>
+        </svg>
+        <div>
+          <div class="iap-role">Public Water Utility</div>
+          <h3>City of Fayetteville Utilities</h3>
+        </div>
+        <p>Utilities sit in the middle — responsible for testing water quality and keeping it safe, but without much control over what arrives in their source water. EPA monitoring data helps utilities anticipate new treatment and reporting requirements before they become mandatory.</p>
+        <div class="iap-respond"><b>Likely response</b>Expand testing, upgrade filtration systems, communicate results through public water quality reports.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STANDARD ================= -->
+<section class="sect" id="standard">
+  <div class="container">
+    <div class="sect-head reveal">
+      <div class="eyebrow">§03 — The Standard</div>
+      <h2>EPA's National Drinking Water Standard</h2>
+      <p class="lede">The first lever EPA is pulling: an enforceable limit on PFOA and several other PFAS compounds in public drinking water systems.</p>
+    </div>
+
+    <div class="prose reveal">
+      <p>The EPA's National Primary Drinking Water Regulation sets enforceable limits on several PFAS compounds, including PFOA, in public water systems. The goal is straightforward: reduce human exposure, protect public health, and require any system that exceeds the limit to monitor and treat its water. EPA estimates the rule will reduce PFAS exposure for millions of Americans and prevent thousands of related illnesses.</p>
+
+      <h3>Who carries the liability</h3>
+      <p>For Fayetteville specifically, current Arkansas monitoring shows every tested system below the federal limit — good news today, but not a guarantee forever. Utilities still take on the liability of monitoring indefinitely, and of installing treatment the moment any source crosses the line. Manufacturers connected to historical PFAS releases carry cleanup liability wherever contamination is traced back to them. Residents, indirectly, absorb the cost of both — through higher rates if utilities must treat, or through health risk if contamination goes unaddressed.</p>
+    </div>
+
+    <div class="persp-grid reveal">
+      <div class="persp-card">
+        <h4>Government Agencies</h4>
+        <div class="persp-list">
+          <span class="persp-tag drive">Driving</span>
+          <ul>
+            <li>Protecting public health is a core responsibility</li>
+            <li>Lower long-term healthcare costs from PFAS illness</li>
+            <li>Better data for future decisions</li>
+          </ul>
+        </div>
+        <div class="persp-list">
+          <span class="persp-tag restrain">Restraining</span>
+          <ul>
+            <li>Enforcement requires significant resources</li>
+            <li>Small municipalities may struggle with deadlines</li>
+            <li>More staffing &amp; testing adds administrative load</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persp-card">
+        <h4>Water Utilities &amp; Clean Energy Companies</h4>
+        <div class="persp-list">
+          <span class="persp-tag drive">Driving</span>
+          <ul>
+            <li>Compliance builds public trust &amp; reputation</li>
+            <li>New treatment tech opens room for innovation</li>
+            <li>Cleaner supply reduces future liability</li>
+          </ul>
+        </div>
+        <div class="persp-list">
+          <span class="persp-tag restrain">Restraining</span>
+          <ul>
+            <li>Treatment system installation is expensive</li>
+            <li>Monitoring &amp; maintenance raise operating costs</li>
+            <li>Costs may pass through to customer rates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persp-card">
+        <h4>Local Communities &amp; Environmental Groups</h4>
+        <div class="persp-list">
+          <span class="persp-tag drive">Driving</span>
+          <ul>
+            <li>Less PFAS exposure improves community health</li>
+            <li>Protects children &amp; pregnant women specifically</li>
+            <li>Aligns with calls for stronger regulation</li>
+          </ul>
+        </div>
+        <div class="persp-list">
+          <span class="persp-tag restrain">Restraining</span>
+          <ul>
+            <li>Higher water bills as costs are recovered</li>
+            <li>Worry about delays in treatment rollout</li>
+            <li>Doubt that limits are strict enough</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ff-block reveal">
+      <div class="ff-title">
+        <h4>Force Field Analysis — National Drinking Water Standard</h4>
+        <span class="ff-net mono">Net Force = +5</span>
+      </div>
+      <div class="ff-cols">
+        <span class="restrain-lbl">Restraining Forces</span>
+        <span class="drive-lbl">Driving Forces</span>
+      </div>
+
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-4</span><div class="ff-track"><div class="ff-fill" style="width:80%"></div></div></div><span class="ff-text">High treatment &amp; infrastructure costs</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+5</span><div class="ff-track"><div class="ff-fill" style="width:100%"></div></div></div><span class="ff-text">Improved public health protection</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-3</span><div class="ff-track"><div class="ff-fill" style="width:60%"></div></div></div><span class="ff-text">Increased utility rates for consumers</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+5</span><div class="ff-track"><div class="ff-fill" style="width:100%"></div></div></div><span class="ff-text">Reduced PFAS exposure in drinking water</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-4</span><div class="ff-track"><div class="ff-fill" style="width:80%"></div></div></div><span class="ff-text">Compliance challenges for small systems</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+4</span><div class="ff-track"><div class="ff-fill" style="width:80%"></div></div></div><span class="ff-text">Better environmental protection</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Administrative &amp; monitoring burdens</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+3</span><div class="ff-track"><div class="ff-fill" style="width:60%"></div></div></div><span class="ff-text">Increased public trust in water systems</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Potential implementation delays</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+3</span><div class="ff-track"><div class="ff-fill" style="width:60%"></div></div></div><span class="ff-text">Improved scientific monitoring &amp; reporting</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Concerns about economic impacts</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Innovation in water treatment technology</span></div>
+      </div>
+
+      <div class="ff-totals">
+        <div class="ff-total restrain"><div class="t-num">-17</div><div class="t-lbl">Restraining</div></div>
+        <div class="ff-total drive"><div class="t-num">+22</div><div class="t-lbl">Driving</div></div>
+        <div class="ff-total net"><div class="t-num">+5</div><div class="t-lbl">Net Force</div></div>
+      </div>
+    </div>
+
+    <div class="reco reveal">
+      <div class="eyebrow">Recommendation to EPA</div>
+      <p>Continue implementing the national PFAS drinking water standard, but pair it with financial and technical support for smaller utilities that can't easily absorb new treatment costs on their own.</p>
+      <p>Keep collecting and publishing monitoring data — like the Region 6 and Arkansas figures above — so communities can make informed decisions about their own water. And hold polluters accountable for cleanup costs alongside grants and technical assistance for utilities, so the burden doesn't fall on residents alone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRATEGY ================= -->
+<section class="sect alt" id="strategy">
+  <div class="container">
+    <div class="sect-head reveal">
+      <div class="eyebrow">§04 — The Strategy</div>
+      <h2>A second lever: stopping PFAS before it reaches the tap</h2>
+      <p class="lede">Beyond the drinking water standard, EPA plans to use its National Pollutant Discharge Elimination System (NPDES) permitting program to limit how much PFAS industrial facilities can release into rivers, lakes, and streams — preventing contamination before it ever reaches a treatment plant.</p>
+    </div>
+
+    <div class="prose reveal">
+      <h3>IAPs for this strategy</h3>
+      <div class="chip-row">
+        <span class="chip">Residents &amp; consumers</span>
+        <span class="chip">Industrial facilities &amp; manufacturers</span>
+        <span class="chip">Local utilities &amp; municipal governments</span>
+      </div>
+    </div>
+
+    <div class="ff-block reveal">
+      <div class="ff-title">
+        <h4>Force Field Analysis — NPDES Discharge Permitting Strategy</h4>
+        <span class="ff-net mono">Net Force = +6</span>
+      </div>
+      <div class="ff-cols">
+        <span class="restrain-lbl">Restraining Forces</span>
+        <span class="drive-lbl">Driving Forces</span>
+      </div>
+
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-5</span><div class="ff-track"><div class="ff-fill" style="width:100%"></div></div></div><span class="ff-text">Higher industrial compliance costs</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+5</span><div class="ff-track"><div class="ff-fill" style="width:100%"></div></div></div><span class="ff-text">Residents want safer drinking water</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-4</span><div class="ff-track"><div class="ff-fill" style="width:80%"></div></div></div><span class="ff-text">Reduced profitability concerns</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+4</span><div class="ff-track"><div class="ff-fill" style="width:80%"></div></div></div><span class="ff-text">Increased public awareness of PFAS</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-3</span><div class="ff-track"><div class="ff-fill" style="width:60%"></div></div></div><span class="ff-text">Utility infrastructure expenses</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+5</span><div class="ff-track"><div class="ff-fill" style="width:100%"></div></div></div><span class="ff-text">Reduced burden on water treatment plants</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Need for technical expertise</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+4</span><div class="ff-track"><div class="ff-fill" style="width:80%"></div></div></div><span class="ff-text">Improved compliance with federal standards</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Increased utility rates &amp; taxes</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+3</span><div class="ff-track"><div class="ff-fill" style="width:60%"></div></div></div><span class="ff-text">Avoid future environmental liabilities</span></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff-side restrain"><div class="ff-meta"><span class="ff-score">-1</span><div class="ff-track"><div class="ff-fill" style="width:20%"></div></div></div><span class="ff-text">Limited public understanding</span></div>
+        <div class="ff-divider"></div>
+        <div class="ff-side drive"><div class="ff-meta"><span class="ff-score">+2</span><div class="ff-track"><div class="ff-fill" style="width:40%"></div></div></div><span class="ff-text">Improved industry public image</span></div>
+      </div>
+
+      <div class="ff-totals">
+        <div class="ff-total restrain"><div class="t-num">-17</div><div class="t-lbl">Restraining</div></div>
+        <div class="ff-total drive"><div class="t-num">+23</div><div class="t-lbl">Driving</div></div>
+        <div class="ff-total net"><div class="t-num">+6</div><div class="t-lbl">Net Force</div></div>
+      </div>
+    </div>
+
+    <div class="reco reveal">
+      <div class="eyebrow">Recommendation — Balancing the Forces</div>
+      <p>Amend the NPDES permitting strategy by pairing stricter discharge limits with financial and technical support for industries and local governments. A phased implementation schedule would give facilities time to install treatment technology while minimizing economic disruption.</p>
+      <p>EPA grants and low-interest loans could help municipalities and businesses offset monitoring and infrastructure costs, while expanded technical assistance and outreach would improve understanding of PFAS regulations among both residents and regulated facilities.</p>
+    </div>
+
+    <div class="prose reveal">
+      <h3>How this supports the drinking water standard</h3>
+      <p>Stopping PFAS at the discharge point reduces the burden on treatment plants downstream and helps Fayetteville meet federal drinking water requirements more easily. It also serves all three IAPs at once: residents get cleaner source water before it's ever treated, industries get time and assistance to comply, and utilities get a lighter lift at the tap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOTTOM LINE ================= -->
+<section class="sect" id="bottomline">
+  <div class="container">
+    <div class="sect-head reveal">
+      <div class="eyebrow">§05 — Bottom Line</div>
+      <h2>What the data says, put together</h2>
+      <p class="lede">Arkansas's numbers look good today — but "forever chemicals" earned that name for a reason, and both proposed strategies show real, manageable friction worth planning for now.</p>
+    </div>
+
+    <div class="net-strip reveal">
+      <div class="net-card">
+        <div class="net-lbl">Drinking Water Standard</div>
+        <div class="net-val">+5</div>
+        <div class="net-sub">Net force — support outweighs resistance, mainly from cost concerns at small utilities.</div>
+      </div>
+      <div class="net-card">
+        <div class="net-lbl">NPDES Discharge Permitting</div>
+        <div class="net-val">+6</div>
+        <div class="net-sub">Net force — strongest support yet, tempered by industrial compliance cost concerns.</div>
+      </div>
+      <div class="net-card">
+        <div class="net-lbl">Arkansas PFOA Testing</div>
+        <div class="net-val">0 / 212</div>
+        <div class="net-sub">Systems (of 71 large + 141 small tested) currently above the 4 ppt federal limit.</div>
+      </div>
+    </div>
+
+    <div class="prose reveal">
+      <p>Both force-field analyses land in positive territory, meaning the case for action outweighs the case for caution in each scenario. But the friction in both cases comes from the same place: cost. Small utilities worry about treatment infrastructure; manufacturers worry about compliance expenses. The fix isn't to soften the public-health goal — it's to pair both policies with grants, phased timelines, and technical assistance so the parties bearing the early costs aren't carrying them alone.</p>
+      <p>For Fayetteville, the current numbers are genuinely reassuring: zero of 212 tested systems above the federal limit. But PFOA's defining trait is that it doesn't disappear — it accumulates, in bodies and in the environment, over years and decades. Low levels today are a reason to keep monitoring closely, not a reason to stop.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER / SOURCES ================= -->
+<footer id="sources">
+  <div class="container">
+    <h3>Sources</h3>
+    <div class="sources-grid">
+      <div>U.S. EPA. (n.d.). PFOA &amp; PFAS overview.</div>
+      <div>ATSDR. (2024). Toxicological profile for PFAS.</div>
+      <div>NIEHS. (n.d.). Perfluoroalkyl &amp; polyfluoroalkyl substances.</div>
+      <div>U.S. EPA. (2026). Fifth Unregulated Contaminant Monitoring Rule (UCMR 5), Region 6 data.</div>
+      <div>USGS. (2026). PFAS in tap water — national map.</div>
+      <div>Environmental Working Group. (2026). PFAS contamination map.</div>
+      <div>PlainWater. (2026). PFAS monitoring &amp; reporting context.</div>
+    </div>
+    <p class="fine">Prepared as a stakeholder briefing for an environmental policy course covering PFOA toxicity, fate, and transport; Fayetteville-area Interested and Affected Parties; EPA's national drinking water standard; and EPA's NPDES discharge-permitting mitigation strategy. Reflects publicly available EPA, ATSDR, NIEHS, USGS, and EWG data as cited above.</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
